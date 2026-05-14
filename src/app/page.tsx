@@ -10,7 +10,7 @@ import TestimonialCardThirteen from '@/components/sections/testimonial/Testimoni
 import ContactCTA from '@/components/sections/contact/ContactCTA';
 import ContactSplit from '@/components/sections/contact/ContactSplit';
 import FooterBaseCard from '@/components/sections/footer/FooterBaseCard';
-import { Sparkles, Smile, Star, Mail, MapPin, Phone, Clock } from 'lucide-react';
+import { Sparkles, Smile, Star, Mail } from 'lucide-react';
 
 export default function LuxuryDentistPage() {
   return (
@@ -131,6 +131,8 @@ export default function LuxuryDentistPage() {
           title="Ready for a Radiant Smile?"
           description="Book your priority appointment today and start your journey to optimal oral health."
           buttons={[{ text: "Book Now", href: "#contact" }]}
+          background={{ variant: "plain" }}
+          useInvertedBackground={false}
         />
       </div>
 
