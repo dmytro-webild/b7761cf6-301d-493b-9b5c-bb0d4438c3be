@@ -6,10 +6,11 @@ import HeroSplitKpi from '@/components/sections/hero/HeroSplitKpi';
 import ProductCardTwo from '@/components/sections/product/ProductCardTwo';
 import InlineImageSplitTextAbout from '@/components/sections/about/InlineImageSplitTextAbout';
 import FeatureCardOne from '@/components/sections/feature/FeatureCardOne';
-import TestimonialCardSix from '@/components/sections/testimonial/TestimonialCardSix';
+import TestimonialCardThirteen from '@/components/sections/testimonial/TestimonialCardThirteen';
+import ContactCTA from '@/components/sections/contact/ContactCTA';
 import ContactSplit from '@/components/sections/contact/ContactSplit';
-import FooterBase from '@/components/sections/footer/FooterBase';
-import { Sparkles, Smile, Star, Mail } from 'lucide-react';
+import FooterBaseCard from '@/components/sections/footer/FooterBaseCard';
+import { Sparkles, Smile, Star, Mail, MapPin, Phone, Clock } from 'lucide-react';
 
 export default function LuxuryDentistPage() {
   return (
@@ -35,8 +36,7 @@ export default function LuxuryDentistPage() {
             { name: "Contact", id: "contact" }
           ]}
           button={{
-            text: "Schedule Consultation",
-            href: "#contact"
+            text: "Schedule Consultation",            href: "#contact"
           }}
         />
       </div>
@@ -76,60 +76,25 @@ export default function LuxuryDentistPage() {
           gridVariant="three-columns-all-equal-width"
           useInvertedBackground={true}
           products={[
-            {
-              id: "1",
-              brand: "Cosmetic",
-              name: "Smile Design & Whitening",
-              price: "From $500",
-              rating: 5,
-              reviewCount: "234",
-              imageSrc: "https://webuild-dev.s3.eu-north-1.amazonaws.com/default/templates/dentist/services/service1.avif",
-              imageAlt: "Cosmetic smile design consultation"
-            },
-            {
-              id: "2",
-              brand: "Restorative",
-              name: "Dental Implants & Crowns",
-              price: "From $1,200",
-              rating: 5,
-              reviewCount: "312",
-              imageSrc: "https://webuild-dev.s3.eu-north-1.amazonaws.com/default/templates/dentist/services/service2.avif",
-              imageAlt: "Advanced dental implant technology"
-            },
-            {
-              id: "3",
-              brand: "Advanced",
-              name: "Orthodontics & Aligners",
-              price: "From $800",
-              rating: 5,
-              reviewCount: "289",
-              imageSrc: "https://webuild-dev.s3.eu-north-1.amazonaws.com/default/templates/dentist/services/service3.avif",
-              imageAlt: "Clear aligner orthodontic treatment"
-            }
-          ]}
-          buttons={[
-            { text: "Schedule Consultation", href: "#contact" }
+            { id: "1", brand: "Cosmetic", name: "Smile Design & Whitening", price: "From $500", rating: 5, reviewCount: "234", imageSrc: "https://webuild-dev.s3.eu-north-1.amazonaws.com/default/templates/dentist/services/service1.avif" },
+            { id: "2", brand: "Restorative", name: "Dental Implants & Crowns", price: "From $1,200", rating: 5, reviewCount: "312", imageSrc: "https://webuild-dev.s3.eu-north-1.amazonaws.com/default/templates/dentist/services/service2.avif" },
+            { id: "3", brand: "Advanced", name: "Orthodontics & Aligners", price: "From $800", rating: 5, reviewCount: "289", imageSrc: "https://webuild-dev.s3.eu-north-1.amazonaws.com/default/templates/dentist/services/service3.avif" }
           ]}
         />
       </div>
 
       <div id="about" data-section="about">
         <InlineImageSplitTextAbout
-          heading={[
-            { type: "text", content: "Trusted Excellence in Dental Care Across California" }
-          ]}
+          heading={[{ type: "text", content: "Trusted Excellence in Dental Care Across California" }]}
           useInvertedBackground={false}
-          buttons={[
-            { text: "Meet Our Team", href: "#testimonials" },
-            { text: "Learn More", href: "#contact" }
-          ]}
+          buttons={[{ text: "Meet Our Team", href: "#testimonials" }]}
         />
       </div>
 
       <div id="features" data-section="features">
         <FeatureCardOne
           title="Why Choose Our Luxury Practice"
-          description="We combine artistic excellence with scientific precision, utilizing the latest technology and techniques to deliver transformative results that exceed expectations."
+          description="We combine artistic excellence with scientific precision, utilizing the latest technology and techniques."
           tag="Premium Dental Excellence"
           tagIcon={Star}
           textboxLayout="default"
@@ -137,78 +102,35 @@ export default function LuxuryDentistPage() {
           gridVariant="uniform-all-items-equal"
           useInvertedBackground={true}
           features={[
-            {
-              title: "Digital Technology",
-              description: "3D imaging, intraoral cameras, and computer-aided design for precise diagnostics and treatment planning",
-              imageSrc: "https://webuild-dev.s3.eu-north-1.amazonaws.com/default/templates/dentist/about/about1.avif",
-            },
-            {
-              title: "Master Craftsmanship",
-              description: "Award-winning dentists with decades of experience in cosmetic and restorative excellence",
-              imageSrc: "https://webuild-dev.s3.eu-north-1.amazonaws.com/default/templates/dentist/about/about2.avif",
-            }
+            { title: "Digital Technology", description: "3D imaging and computer-aided design.", imageSrc: "https://webuild-dev.s3.eu-north-1.amazonaws.com/default/templates/dentist/about/about1.avif" },
+            { title: "Master Craftsmanship", description: "Award-winning dentists with decades of experience.", imageSrc: "https://webuild-dev.s3.eu-north-1.amazonaws.com/default/templates/dentist/about/about2.avif" }
           ]}
         />
       </div>
 
       <div id="testimonials" data-section="testimonials">
-        <TestimonialCardSix
+        <TestimonialCardThirteen
           title="What Our Patients Say"
-          description="Discover why hundreds of California's discerning patients trust us for their dental care and smile transformations"
+          description="Discover why hundreds of California's discerning patients trust us."
           tag="Patient Reviews"
+          showRating={true}
+          animationType="slide-up"
           textboxLayout="default"
           useInvertedBackground={false}
-          animationType="slide-up"
           testimonials={[
-            {
-              id: "1",
-              name: "Jennifer Martinez",
-              handle: "San Diego Patient",
-              testimonial: "The most professional and caring dental experience I've ever had. The results exceeded my expectations and the attention to detail is extraordinary.",
-              imageSrc: "https://webuild-dev.s3.eu-north-1.amazonaws.com/default/templates/luxury-travel-agency/testimonial/testimonial1.webp",
-              imageAlt: "Jennifer Martinez"
-            },
-            {
-              id: "2",
-              name: "Robert Chen",
-              handle: "Business Executive",
-              testimonial: "Finally found a dentist who understands aesthetics and function. My smile is now my confidence. Highly recommended to anyone serious about quality.",
-              imageSrc: "https://webuild-dev.s3.eu-north-1.amazonaws.com/default/templates/luxury-travel-agency/testimonial/testimonial2.webp",
-              imageAlt: "Robert Chen"
-            },
-            {
-              id: "3",
-              name: "Sarah Williams",
-              handle: "Entertainment Industry",
-              testimonial: "This is the place where art meets science. My smile transformation has been life-changing. The expertise here is unmatched.",
-              imageSrc: "https://webuild-dev.s3.eu-north-1.amazonaws.com/default/templates/luxury-travel-agency/testimonial/testimonial3.webp",
-              imageAlt: "Sarah Williams"
-            },
-            {
-              id: "4",
-              name: "Michael Torres",
-              handle: "Loyal Patient",
-              testimonial: "I've been a patient for 8 years. The consistent excellence, warm staff, and cutting-edge treatments keep me coming back with confidence.",
-              imageSrc: "https://webuild-dev.s3.eu-north-1.amazonaws.com/default/templates/skincare/image5.avif",
-              imageAlt: "Michael Torres"
-            },
-            {
-              id: "5",
-              name: "Amanda Rodriguez",
-              handle: "Social Media Influencer",
-              testimonial: "When your smile matters for your career, you go to the best. This practice delivered a smile that's both beautiful and natural-looking.",
-              imageSrc: "https://webuild-dev.s3.eu-north-1.amazonaws.com/default/templates/skincare/image6.avif",
-              imageAlt: "Amanda Rodriguez"
-            },
-            {
-              id: "6",
-              name: "David Kim",
-              handle: "Healthcare Professional",
-              testimonial: "The clinical precision combined with artistic vision is remarkable. This team truly understands comprehensive dental care at the highest level.",
-              imageSrc: "https://webuild-dev.s3.eu-north-1.amazonaws.com/default/templates/skincare/image7.avif",
-              imageAlt: "David Kim"
-            }
+            { id: "1", name: "Jennifer Martinez", handle: "@jmartinez", testimonial: "The most professional and caring dental experience I've ever had.", rating: 5 },
+            { id: "2", name: "Robert Chen", handle: "@robertc", testimonial: "Finally found a dentist who understands aesthetics and function.", rating: 5 },
+            { id: "3", name: "Sarah Williams", handle: "@swilliams", testimonial: "This is the place where art meets science.", rating: 5 }
           ]}
+        />
+      </div>
+
+      <div id="appointment" data-section="appointment">
+        <ContactCTA
+          tag="Appointment"
+          title="Ready for a Radiant Smile?"
+          description="Book your priority appointment today and start your journey to optimal oral health."
+          buttons={[{ text: "Book Now", href: "#contact" }]}
         />
       </div>
 
@@ -217,50 +139,26 @@ export default function LuxuryDentistPage() {
           tag="Get In Touch"
           tagIcon={Mail}
           title="Schedule Your Luxury Dental Experience"
-          description="Connect with our team to discuss your smile goals and discover how our personalized treatments can transform your dental health and confidence."
+          description="Connect with our team to discuss your smile goals."
+          imageSrc="https://webuild-dev.s3.eu-north-1.amazonaws.com/default/templates/dentist/contact/contact.avif"
           background={{ variant: "plain" }}
           useInvertedBackground={true}
-          imageSrc="https://webuild-dev.s3.eu-north-1.amazonaws.com/default/templates/dentist/contact/contact.avif"
-          imageAlt="Comfortable consultation room at our luxury dental practice"
-          mediaPosition="right"
-          mediaAnimation="slide-up"
-          inputPlaceholder="Enter your email"
-          buttonText="Get Started"
-          termsText="We respect your privacy. Unsubscribe anytime. Your smile deserves the best care."
         />
       </div>
 
       <div id="footer" data-section="footer">
-        <FooterBase
+        <FooterBaseCard
           logoText="Luxury Dental Care California"
-          copyrightText="© 2025 Luxury Dental Care | Premium Dentistry Since 2005"
           columns={[
             {
-              title: "Services",
-              items: [
-                { label: "Cosmetic Dentistry", href: "#services" },
-                { label: "Dental Implants", href: "#services" },
-                { label: "Orthodontics", href: "#services" },
-                { label: "Restorative Care", href: "#services" }
+              title: "Contact",              items: [
+                { label: "123 Dental Lane, CA", href: "#" },
+                { label: "(555) 123-4567", href: "tel:5551234567" },
+                { label: "Mon-Fri: 9am-6pm", href: "#" }
               ]
             },
             {
-              title: "Practice",
-              items: [
-                { label: "About Us", href: "#about" },
-                { label: "Our Team", href: "#testimonials" },
-                { label: "Technology", href: "#features" },
-                { label: "Contact Us", href: "#contact" }
-              ]
-            },
-            {
-              title: "Connect",
-              items: [
-                { label: "Instagram", href: "https://instagram.com" },
-                { label: "Facebook", href: "https://facebook.com" },
-                { label: "Google Reviews", href: "https://google.com" },
-                { label: "Smile Gallery", href: "#" }
-              ]
+              title: "Services",              items: [{ label: "Cosmetic", href: "#services" }, { label: "Implants", href: "#services" }]
             }
           ]}
         />
